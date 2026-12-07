@@ -1,0 +1,2 @@
+analysis-worker.mongo:
+  database: analysis-worker

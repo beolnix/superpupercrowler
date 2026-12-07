@@ -1,0 +1,9 @@
+---
+spring:
+  profiles: integration
+  cloud.stream.defaultBinder: test
+
+analysis-report.mongo:
+  host: localhost
+  database: analysis-report
+  port: 27028

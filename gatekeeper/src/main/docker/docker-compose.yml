@@ -1,0 +1,8 @@
+sso-gatekeeper:
+  image: registry.wkda-test.com/wkda/sso/gatekeeper-service:0.1.1
+  hostname: sso-gatekeeper
+  ports:
+    - 12000:12000
+  volumes:
+    - ./application.yml:/application.yml
+    - ./logs:/logs

@@ -1,0 +1,3 @@
+spring.application.name: analysis-lead
+spring.rabbitmq.host: message-broker
+analysis-lead.mongo.host: mongo

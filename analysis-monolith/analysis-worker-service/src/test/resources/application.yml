@@ -1,0 +1,8 @@
+---
+spring:
+  profiles: integration
+
+analysis-worker.mongo:
+  host: localhost
+  database: analysis-worker
+  port: 27028

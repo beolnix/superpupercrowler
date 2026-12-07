@@ -1,0 +1,162 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>yetanothercandidate.superpupercrowler</groupId>
+        <artifactId>analysis-monolith</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>analysis-worker-service</artifactId>
+    <packaging>jar</packaging>
+
+    <name>analyse-worker-service</name>
+    <description>Analyse worker service</description>
+
+    <properties>
+        <!-- explicitly specify the interface name
+                 as it may be different form the service implementation version -->
+        <analysis-report-api.version>0.1.0-SNAPSHOT</analysis-report-api.version>
+        <analysis-worker-api.version>0.1.0-SNAPSHOT</analysis-worker-api.version>
+
+        <springfox-swagger2.version>2.3.1</springfox-swagger2.version>
+        <commons-lang3.version>3.4</commons-lang3.version>
+        <de.flapdoodle.embed.mongo.version>2.0.0</de.flapdoodle.embed.mongo.version>
+        <unirest-java.version>1.4.9</unirest-java.version>
+        <commons-io.version>2.4</commons-io.version>
+        <jsoup.version>1.10.3</jsoup.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- in house dependencies -->
+        <dependency>
+            <groupId>yetanothercandidate.superpupercrowler</groupId>
+            <artifactId>analysis-worker-api</artifactId>
+            <version>${analysis-worker-api.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>yetanothercandidate.superpupercrowler</groupId>
+            <artifactId>analysis-report-api</artifactId>
+            <version>${analysis-report-api.version}</version>
+        </dependency>
+
+        <!-- spring boot disco -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-tomcat</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jetty</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-feign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-commons</artifactId>
+        </dependency>
+        <!--
+            developer: hey, databases, who knows how to scale up horizontally??
+            mongodb: We know!!
+            mysql: We dont!!
+         -->
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-mongodb</artifactId>
+        </dependency>
+
+        <!-- it was you who asked me to think about the load in dev puzzle -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-stream</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-stream-rabbit</artifactId>
+        </dependency>
+
+        <!-- swagger -->
+        <dependency>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger2</artifactId>
+            <version>${springfox-swagger2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger-ui</artifactId>
+            <version>${springfox-swagger2.version}</version>
+        </dependency>
+
+        <!-- date time format serialisation mess -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+
+        <!-- jar hell. jigsaw where the hell are you?! -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>${commons-lang3.version}</version>
+        </dependency>
+
+        <!-- fun-fun-fun -->
+        <dependency>
+            <groupId>com.google.gag</groupId>
+            <artifactId>gag</artifactId>
+        </dependency>
+
+        <!-- syntax sugar -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!-- something for the business logic, don't ask me why -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>${jsoup.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>${commons-io.version}</version>
+        </dependency>
+
+        <!-- tests, I know you love them -->
+        <!-- embedded mongo, yeah! -->
+        <dependency>
+            <groupId>de.flapdoodle.embed</groupId>
+            <artifactId>de.flapdoodle.embed.mongo</artifactId>
+            <version>${de.flapdoodle.embed.mongo.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- spring boot disco afterparty -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- good old fried, how glad i'm to see you again -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+</project>

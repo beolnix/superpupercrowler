@@ -1,0 +1,131 @@
+div(class="container" style="min-width: 500px")
+
+  div
+    nav(class="navbar navbar-static-top navbar-inverse")
+      div(class="container-fluid")
+        div(class="navbar-header")
+          a(class="navbar-brand" href="#/lead")
+            | &nbsp;New
+          a(class="navbar-brand" href="#/about")
+            | &nbsp;About
+
+
+    div(class="col-lg-12 col-md-12 col-sm-12")
+      p &nbsp;Please, find full size diagram using the
+        a(href="assets/images/analysis-component-diagram.png") &nbsp;following link
+      br
+      br
+      img(src="/assets/images/analysis-component-diagram.png" width=600 height=398 style="margin: 0 auto" class="hidden-xs img-responsive")
+      img(src="/assets/images/analysis-component-diagram.png" width=430 height=228 style="margin: 0 auto" class="hidden-sm hidden-md hidden-lg img-responsive")
+      br
+      br
+      br
+
+    div(class="col-lg-12 col-md-12 col-sm-12")
+
+      div(tabset active="active")
+        div(tab index="0" heading="General")
+          br
+          br
+          | There are three main services in the solution:
+          ul
+            li analysis-lead - persists requests for analysis and triggers analysis by sending a message.
+            li analysis-report - dispatches analysis generation message to different report types.
+              | For every report type sends independent message to trigger report generation.
+              | Persists generated responses.
+            li analysis-worker - listens for messages to generate reports of a different kinds.
+          | Every service is ready for horizontal scaling independently from other members.
+          | The storage - mogno database is also choosen with thoughts about horizontal scaling.
+          br
+        div(tab index="1" heading="Packaging")
+          br
+          br
+          | Solution comes with two packaging options:
+          ul
+            li everything is inside of a single jar:
+              ul
+                li embedded mongodb
+                li all three app services: analysis-lead, analysis-report, analysis-worker
+                li dummy implementation of a message broker
+                li static content of the site
+              | No gatekeeper and async messaging included, it is a monolithic application for demonstration purposes.
+            li independent deployment units (docker images)
+              ul
+                li message broker - jar with embedded rabbitmq
+                li gatekeeper
+                li mongodb
+                li analysis-web to serve static content
+                li analysis-lead service
+                li analysis-report service
+                li analysis-worker service
+              | This is prepared to demonstrate the solution is ready for the horizontal scaling.
+        div(tab index="2" heading="Analysis lead service")
+          br
+          h5 Tech stack
+          | REST web service based on spring boot with usage of:
+          ul
+            li spring data - integration with mongo
+            li spring cloud streams - highlevel interface for messaging which allows you to replace backends easily.
+              | In monolithic build comes with custom backend.
+              | In independent deployment unit comes with rabbitmq backend
+            li swagger - for interface documentation
+          h5 Purpose
+          | Service processes analysis leads creation requests.
+          br
+          | Service has been designed as independent deployment unit because:
+          ul
+            li leads creation is a mission critical workflow in any solution so it must be isolated in order to reduce possible negative impact from other services.
+            li because of the same reason it most likely will have a different scaling strategy from other services.
+          h5 Interface documentation
+          a(href="/swagger-ui.html") Link to interactive interface documentation (swagger)
+        div(tab index="3" heading="Analysis report service")
+          br
+          h5 Tech stack
+          | REST web service based on spring boot with usage of:
+          ul
+            li spring data - integration with mongo
+            li spring cloud streams - highlevel interface for messaging which allows you to replace backends easily.
+              | In monolithic build comes with custom backend.
+              | In independent deployment unit comes with rabbitmq backend
+            li swagger - for interface documentation
+          h5 Purpose
+          | Service dispatches single message of report generation to several different messages - one per report type.
+          br
+          | Service listens for generated report and persists them into the database.
+          h5 Interface documentation
+          a(href="/swagger-ui.html") Link to interactive interface documentation (swagger)
+        div(tab index="4" heading="Analysis worker service")
+          br
+          h5 Tech stack
+          | Service based on spring boot with usage of:
+          ul
+            li spring cloud streams - highlevel interface for messaging which allows you to replace backends easily.
+              | In monolithic build comes with custom backend.
+              | In independent deployment unit comes with rabbitmq backend
+          h5 Purpose
+          | Service generates analysis reports of a different kinds and sends them back to analysis report service as messages.
+        div(tab index="5" heading="Gatekeeper")
+          br
+          h5 Tech stack
+          | REST web service based on spring boot with usage of:
+          ul
+            li zuul - netflix gatekeeper
+          h5 Purpose
+          | In a distributed system it is an entry point for all clients.
+          br
+          | On this level authentication and routing rules can be defined.
+        div(tab index="6" heading="Message broker")
+          br
+          h5 Tech stack
+          | A CLI spring boot application with usage of:
+          ul
+            li embedded rebbitmq, which is actually just a process management automation and requires erlang being installed
+          h5 Purpose
+          | In a distributed system it a backbone of flexibility in terms of scaling.
+          br
+          | AMQP is used over abstraction which lets you replace rabbitmq backend with kafka or other custom implementation as I demonstrated it in a monolithic application.
+      br
+      br
+      br
+      br
+      br

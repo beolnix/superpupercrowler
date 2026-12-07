@@ -1,0 +1,6 @@
+monolith: true
+
+analysis-app.mongo:
+  host: localhost
+  database: analysis-app
+  port: 27028

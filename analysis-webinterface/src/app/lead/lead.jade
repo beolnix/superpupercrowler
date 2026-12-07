@@ -1,0 +1,19 @@
+div(class="container" style="min-width: 500px")
+
+  div
+    nav(class="navbar navbar-static-top navbar-inverse")
+      div(class="container-fluid")
+        div(class="navbar-header")
+          a(class="navbar-brand" href="#/lead")
+            | &nbsp;New
+          a(class="navbar-brand" href="#/about")
+            | &nbsp;About
+
+
+    div(class="col-lg-6 col-md-6 col-sm-6")
+      div(class="input-group")
+        input(id="site" type="text" class="form-control" placeholder="Analyse url..." ng-model="lead.url")
+        span(class="input-group-btn")
+          button(id="go" class="btn btn-default" type="button" ng-click="lead.analyse()")
+            | Go
+
