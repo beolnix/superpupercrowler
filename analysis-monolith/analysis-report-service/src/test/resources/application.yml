@@ -1,7 +1,6 @@
 ---
 spring:
-  profiles: integration
-  cloud.stream.defaultBinder: test
+  config.activate.on-profile: integration
 
 analysis-report.mongo:
   host: localhost

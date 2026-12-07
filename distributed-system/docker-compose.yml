@@ -1,10 +1,10 @@
 message-broker:
-  image: rabbitmq:3.6.10
+  image: rabbitmq:3-management
   hostname: message-broker
   ports:
     - 15672:15672
 mongo:
-  image: mongo:3.0.15
+  image: mongo:7
   hostname: mongo
 analysis-lead:
   image: docker.io/yetanothercandidate/analysis-lead:0.1.0

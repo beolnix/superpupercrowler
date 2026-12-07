@@ -1,9 +1,11 @@
 package yetanothercandidate.superpupercrowler.analysislead.service;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.mockito.*;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.mockito.stubbing.Answer;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
@@ -14,12 +16,14 @@ import yetanothercandidate.superpupercrowler.analysislead.errors.Critical;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.AnalysisReportService;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.AnalysisReportGenerationTriggerDTO;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.mockito.Matchers.any;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 
 // write mockito unit test without google in a bus achievement unlocked
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class AnalysisLeadServiceTestCase {
 
     @Mock
@@ -79,17 +83,15 @@ public class AnalysisLeadServiceTestCase {
         assertEquals(validUuid, reportDTO.getAnalysisLeadUUID());
     }
 
-    @Test(expected = Critical.class)
+    @Test
     public void somethingWentWrongWithDatabase() {
         // given
         Mockito.when(analysisLeadDAO.save(any(AnalysisLead.class))).thenThrow(new RuntimeException());
         final String validUrl = "http://google.com";
         final String validUuid = "154194fb-12b5-4351-8553-81bdf6232704";
 
-        // when
-        AnalysisLeadCreationResponseDTO response = service.processAnalysisLeadCreationRequest("123", validUrl, validUuid);
-
-        // then
-        // nothing happens, exception Critical.class must be thrown
+        // when / then
+        // exception Critical.class must be thrown
+        assertThrows(Critical.class, () -> service.processAnalysisLeadCreationRequest("123", validUrl, validUuid));
     }
 }

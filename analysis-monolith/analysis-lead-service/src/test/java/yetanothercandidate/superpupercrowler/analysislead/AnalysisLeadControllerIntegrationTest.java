@@ -1,18 +1,16 @@
 package yetanothercandidate.superpupercrowler.analysislead;
 
-import de.flapdoodle.embed.mongo.MongodExecutable;
-import de.flapdoodle.embed.mongo.MongodProcess;
-import de.flapdoodle.embed.mongo.MongodStarter;
-import de.flapdoodle.embed.mongo.config.IMongodConfig;
-import de.flapdoodle.embed.mongo.config.MongodConfigBuilder;
 import de.flapdoodle.embed.mongo.config.Net;
 import de.flapdoodle.embed.mongo.distribution.Version;
-import de.flapdoodle.embed.process.runtime.Network;
+import de.flapdoodle.embed.mongo.transitions.Mongod;
+import de.flapdoodle.embed.mongo.transitions.RunningMongodProcess;
+import de.flapdoodle.reverse.StateID;
+import de.flapdoodle.reverse.TransitionWalker;
+import de.flapdoodle.reverse.transitions.Start;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
@@ -20,17 +18,14 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
 import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationRequestDTO;
 import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationResponseDTO;
 
-import java.io.IOException;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @Slf4j
-@RunWith(SpringRunner.class)
 @Import(Application.class)
 @ActiveProfiles("integration")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -39,8 +34,6 @@ public class AnalysisLeadControllerIntegrationTest {
     private static String bindIp = "localhost";
     private static final int MONGO_TEST_PORT = 27028;
 
-    private static MongodProcess mongoProcess;
-    private static MongodExecutable mongodExecutable;
 
     private final static String VALID_URL = "http://google.com";
     private final static String VALID_UUID = "154194fb-12b5-4351-8553-81bdf6232704";
@@ -50,23 +43,23 @@ public class AnalysisLeadControllerIntegrationTest {
 
     private String baseUrl = "/api/v1/";
 
-    @BeforeClass
-    public static void initializeDB() throws IOException {
-        MongodStarter starter = MongodStarter.getDefaultInstance();
-        IMongodConfig mongodConfig = new MongodConfigBuilder()
-                .version(Version.Main.PRODUCTION)
-                .net(new Net(bindIp, MONGO_TEST_PORT, Network.localhostIsIPv6()))
-                .build();
+    private static TransitionWalker.ReachedState<RunningMongodProcess> mongoProcess;
 
-        mongodExecutable = starter.prepare(mongodConfig);
-        mongoProcess = mongodExecutable.start();
+    @BeforeAll
+    public static void initializeDB() throws Exception {
+        Mongod mongod = Mongod.builder()
+                .net(Start.to(Net.class).initializedWith(Net.of(bindIp, MONGO_TEST_PORT, de.flapdoodle.net.Net.localhostIsIPv6())))
+                .build();
+        mongoProcess = mongod.transitions(Version.Main.V8_0)
+                .walker()
+                .initState(StateID.of(RunningMongodProcess.class));
     }
 
-    @AfterClass
-    public static void shutdownDB() throws InterruptedException {
-        if (mongodExecutable != null)
-            mongodExecutable.stop();
-        mongoProcess.stop();
+    @AfterAll
+    public static void shutdownDB() {
+        if (mongoProcess != null) {
+            mongoProcess.close();
+        }
     }
 
     @Test

@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>1.5.2.RELEASE</version>
+        <version>3.5.7</version>
     </parent>
 
     <groupId>yetanothercandidate.superpupercrowler</groupId>
@@ -15,15 +15,15 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring.cloud.release_train>Dalston.SR1</spring.cloud.release_train>
-        <swagger.version>1.5.5</swagger.version>
+        <spring.cloud.release_train>2025.0.0</spring.cloud.release_train>
+        <swagger.version>2.2.38</swagger.version>
         <gag.version>1.0.1</gag.version>
 
-        <java.source>1.8</java.source>
-        <java.target>1.8</java.target>
+        <java.source>21</java.source>
+        <java.target>21</java.target>
 
-        <lombok.version>1.16.12</lombok.version>
-        <maven.compiler.plugin.version>3.6.0</maven.compiler.plugin.version>
+        <lombok.version>1.18.42</lombok.version>
+        <maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -36,13 +36,8 @@
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.wordnik</groupId>
-                <artifactId>swagger-annotations</artifactId>
-                <version>${swagger.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.swagger</groupId>
-                <artifactId>swagger-annotations</artifactId>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
                 <version>${swagger.version}</version>
             </dependency>
             <dependency>
@@ -77,22 +72,17 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-feign</artifactId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-zuul</artifactId>
+            <artifactId>spring-cloud-starter-gateway-server-webmvc</artifactId>
         </dependency>
 
         <!-- date time format serialisation mess -->
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-access</artifactId>
         </dependency>
 
         <!-- fun-fun-fun -->
@@ -108,11 +98,6 @@
         </dependency>
 
         <!-- good old fried, how glad i'm to see you again -->
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
-        </dependency>
 
     </dependencies>
 
@@ -127,9 +112,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven.compiler.plugin.version}</version>
                 <configuration>
-                    <source>${java.source}</source>
-                    <target>${java.target}</target>
-                    <annotationProcessorPaths>
+                    <release>${java.source}</release>
+                                        <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>

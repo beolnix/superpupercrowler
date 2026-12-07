@@ -1,2 +1,12 @@
-analysis-worker.mongo:
-  database: analysis-worker
+spring:
+  cloud:
+    function:
+      definition: basicAnalysisQueue;loginFormAnalysisQueue
+    stream:
+      bindings:
+        basicAnalysisQueue-in-0:
+          destination: basicAnalysisQueue
+          group: analysis-worker
+        loginFormAnalysisQueue-in-0:
+          destination: loginFormAnalysisQueue
+          group: analysis-worker

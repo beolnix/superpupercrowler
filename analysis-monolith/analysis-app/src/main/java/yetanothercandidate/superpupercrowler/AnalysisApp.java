@@ -1,21 +1,17 @@
 package yetanothercandidate.superpupercrowler;
 
-import de.flapdoodle.embed.mongo.MongodExecutable;
-import de.flapdoodle.embed.mongo.MongodProcess;
-import de.flapdoodle.embed.mongo.MongodStarter;
-import de.flapdoodle.embed.mongo.config.IMongodConfig;
-import de.flapdoodle.embed.mongo.config.MongodConfigBuilder;
 import de.flapdoodle.embed.mongo.config.Net;
 import de.flapdoodle.embed.mongo.distribution.Version;
-import de.flapdoodle.embed.process.runtime.Network;
+import de.flapdoodle.embed.mongo.transitions.Mongod;
+import de.flapdoodle.embed.mongo.transitions.RunningMongodProcess;
+import de.flapdoodle.reverse.StateID;
+import de.flapdoodle.reverse.TransitionWalker;
+import de.flapdoodle.reverse.transitions.Start;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
-
-import java.io.IOException;
 
 @Slf4j
 @EnableAutoConfiguration
@@ -27,14 +23,12 @@ import java.io.IOException;
         "yetanothercandidate.superpupercrowler.analysisworker"
 
 })
-@EnableSwagger2
 public class AnalysisApp {
 
     private static String mongoHost = "localhost";
     private static Integer mongoPort = 27028;
 
-    private static MongodProcess mongoProcess;
-    private static MongodExecutable mongodExecutable;
+    private static TransitionWalker.ReachedState<RunningMongodProcess> mongoProcess;
 
     public static void main(String[] args) throws Exception {
         initializeDB();
@@ -56,20 +50,18 @@ public class AnalysisApp {
         });
     }
 
-    private static void initializeDB() throws IOException {
-        MongodStarter starter = MongodStarter.getDefaultInstance();
-        IMongodConfig mongodConfig = new MongodConfigBuilder()
-                .version(Version.Main.PRODUCTION)
-                .net(new Net(mongoHost, mongoPort, Network.localhostIsIPv6()))
+    private static void initializeDB() throws Exception {
+        Mongod mongod = Mongod.builder()
+                .net(Start.to(Net.class).initializedWith(Net.of(mongoHost, mongoPort, de.flapdoodle.net.Net.localhostIsIPv6())))
                 .build();
-
-        mongodExecutable = starter.prepare(mongodConfig);
-        mongoProcess = mongodExecutable.start();
+        mongoProcess = mongod.transitions(Version.Main.V8_0)
+                .walker()
+                .initState(StateID.of(RunningMongodProcess.class));
     }
 
-    private static void shutdownDB() throws InterruptedException {
-        if (mongodExecutable != null)
-            mongodExecutable.stop();
-        mongoProcess.stop();
+    private static void shutdownDB() {
+        if (mongoProcess != null) {
+            mongoProcess.close();
+        }
     }
 }

@@ -1,34 +1,17 @@
 package yetanothercandidate.superpupercrowler.analysisapp.config;
 
-import com.fasterxml.classmate.TypeResolver;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.servers.Server;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.context.request.async.DeferredResult;
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.builders.ResponseMessageBuilder;
-import springfox.documentation.schema.ModelRef;
-import springfox.documentation.schema.WildcardType;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger.web.UiConfiguration;
+import org.springdoc.core.models.GroupedOpenApi;
 import yetanothercandidate.superpupercrowler.analysislead.Constants;
-
-import java.time.LocalDate;
-
-import static com.google.common.collect.Lists.newArrayList;
-import static springfox.documentation.schema.AlternateTypeRules.newRule;
 
 @Slf4j
 @Configuration
 public class MonolithAppSwaggerConfiguration {
-
-    @Autowired
-    private TypeResolver typeResolver;
 
     @Value("${analysis-app.hostname:localhost}")
     private String hostname;
@@ -37,24 +20,16 @@ public class MonolithAppSwaggerConfiguration {
     private String port;
 
     @Bean
-    public Docket analysisLeadApi() {
+    public GroupedOpenApi analysisLeadApi() {
         log.info("Instantiating swagger on port: {}", port);
-        return new Docket(DocumentationType.SWAGGER_2)
-                .host(hostname + ":" + port)
-                .select()
-                .apis(RequestHandlerSelectors.any())
-                .paths((path) -> path.startsWith(Constants.URL_ROOT))
-                .build()
-                .pathMapping("/")
-                .directModelSubstitute(LocalDate.class, String.class)
-                .genericModelSubstitutes(ResponseEntity.class)
-                .alternateTypeRules(newRule(typeResolver.resolve(DeferredResult.class, typeResolver.resolve(ResponseEntity.class, WildcardType.class)), typeResolver.resolve(WildcardType.class)))
-                .useDefaultResponseMessages(false)
-                .globalResponseMessage(RequestMethod.GET, newArrayList(new ResponseMessageBuilder().code(500).message("500 message").responseModel(new ModelRef("Error")).build()));
+        return GroupedOpenApi.builder()
+                .group("analysisLeadApi")
+                .pathsToMatch(Constants.URL_ROOT + "/**")
+                .build();
     }
 
     @Bean
-    UiConfiguration uiConfig() {
-        return new UiConfiguration("validatorUrl");
+    public OpenAPI analysisLeadApiInfo() {
+        return new OpenAPI().addServersItem(new Server().url("http://" + hostname + ":" + port));
     }
 }

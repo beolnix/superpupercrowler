@@ -1,69 +1,27 @@
 spring.application.name: gatekeeper
 spring:
   profiles.active: ${PROFILE:default}
-
-ribbon:
-  eureka:
-    enabled: false
-
-endpoints:
-  enabled: true
-  autoconfig.enabled: true
-  beans.enabled: true
-  configprops.enabled: true
-  dump.enabled: true
-  env.enabled: true
-  health.enabled: true
-  health.sensitive: false
-  info.enabled: true
-  metrics.enabled: true
-  mappings.enabled: true
-  shutdown.enabled: false
-  trace.enabled: true
-
-management:
-  port: ${MANAGEMENT_PORT:41000}
-  contextPath: /management
-  health:
-    rabbit.enabled: false
-    db.enabled: false
-
-endpoints.jolokia.enabled: true
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: analysis-lead
+              uri: http://localhost:8080
+              predicates:
+                - Path=/api/v1/analysis-lead
+            - id: basic-analysis-report
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/basic-analysis-report/**
+            - id: login-form-analysis-report
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/login-form-analysis-report/**
+            - id: analysis-web
+              uri: http://localhost:8082
+              predicates:
+                - Path=/**
 
 server:
   port: ${PORT:12000}
-
-hystrix.command.default.execution.isolation.thread.timeoutInMilliseconds: 10000
-
-zuul:
-  ignoredServices: '*'
-  routes:
-    analysis-lead:
-      path: /api/v1/analysis-lead
-      stripPrefix: false
-      serviceId: analysis-lead
-    basic-analysis-report:
-      path: /api/v1/basic-analysis-report/**
-      stripPrefix: false
-      serviceId: basic-analysis-report
-    login-form-analysis-report:
-      path: /api/v1/login-form-analysis-report/**
-      stripPrefix: false
-      serviceId: login-form-analysis-report
-    analysis-web:
-      path: /**
-      stripPrefix: false
-      serviceId: analysis-web
-
-analysis-lead:
-  ribbon:
-    listOfServers: http://localhost:8080
-basic-analysis-report:
-  ribbon:
-    listOfServers: http://localhost:8081
-login-form-analysis-report:
-  ribbon:
-    listOfServers: http://localhost:8081
-analysis-web:
-  ribbon:
-    listOfServers: http://localhost:8082

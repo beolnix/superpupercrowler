@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationRequestDTO;
 import yetanothercandidate.superpupercrowler.analysislead.errors.*;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.UUID;

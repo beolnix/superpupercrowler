@@ -20,9 +20,9 @@
         <analysis-lead-api.version>0.1.0-SNAPSHOT</analysis-lead-api.version>
         <analysis-report-api.version>0.1.0-SNAPSHOT</analysis-report-api.version>
 
-        <springfox-swagger2.version>2.3.1</springfox-swagger2.version>
-        <commons-lang3.version>3.4</commons-lang3.version>
-        <de.flapdoodle.embed.mongo.version>2.0.0</de.flapdoodle.embed.mongo.version>
+        <springdoc.version>2.8.13</springdoc.version>
+        <commons-lang3.version>3.19.0</commons-lang3.version>
+        <de.flapdoodle.embed.mongo.version>4.24.0</de.flapdoodle.embed.mongo.version>
     </properties>
 
     <dependencies>
@@ -56,7 +56,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-feign</artifactId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.data</groupId>
@@ -68,8 +68,8 @@
             mysql: We dont!!
          -->
         <dependency>
-            <groupId>org.springframework.data</groupId>
-            <artifactId>spring-data-mongodb</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
 
         <!-- it was you who asked me to think about the load in dev puzzle -->
@@ -79,19 +79,14 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-stream-rabbit</artifactId>
+            <artifactId>spring-cloud-stream-binder-rabbit</artifactId>
         </dependency>
 
         <!-- swagger -->
         <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-swagger2</artifactId>
-            <version>${springfox-swagger2.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-swagger-ui</artifactId>
-            <version>${springfox-swagger2.version}</version>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
         </dependency>
 
         <!-- date time format serialisation mess -->
@@ -111,6 +106,11 @@
         <dependency>
             <groupId>com.google.gag</groupId>
             <artifactId>gag</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
         <!-- syntax sugar -->
@@ -136,16 +136,11 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-stream-test-support</artifactId>
+            <artifactId>spring-cloud-stream-test-binder</artifactId>
             <scope>test</scope>
         </dependency>
 
         <!-- good old fried, how glad i'm to see you again -->
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
-        </dependency>
 
     </dependencies>
 

@@ -1,17 +1,20 @@
 package yetanothercandidate.superpupercrowler.analysisworker.service;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.*;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.LoginFormAnalysisReportDTO;
 import yetanothercandidate.superpupercrowler.analysisworker.service.utils.AnalysisWorkerUtils;
 
-import static org.junit.Assert.*;
-import static org.mockito.Matchers.any;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class LoginFormAnalysisServiceTestCase {
 
     @Mock
@@ -23,7 +26,7 @@ public class LoginFormAnalysisServiceTestCase {
     @Captor
     ArgumentCaptor<LoginFormAnalysisReportDTO> captor = ArgumentCaptor.forClass(LoginFormAnalysisReportDTO.class);
 
-    @Before
+    @BeforeEach
     public void init() {
         Mockito.reset(utils);
     }

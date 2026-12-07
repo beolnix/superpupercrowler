@@ -13,7 +13,7 @@ import yetanothercandidate.superpupercrowler.analysislead.errors.*;
 import yetanothercandidate.superpupercrowler.analysislead.service.AnalysisLeadService;
 import yetanothercandidate.superpupercrowler.analysislead.validator.AnalysisLeadCreationRequestValidator;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.UUID;

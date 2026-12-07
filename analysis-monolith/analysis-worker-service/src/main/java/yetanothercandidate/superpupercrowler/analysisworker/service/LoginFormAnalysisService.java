@@ -1,7 +1,7 @@
 package yetanothercandidate.superpupercrowler.analysisworker.service;
 
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.jsoup.nodes.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -9,7 +9,7 @@ import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.LoginF
 import yetanothercandidate.superpupercrowler.analysisworker.error.ProcessingAborted;
 import yetanothercandidate.superpupercrowler.analysisworker.service.utils.AnalysisWorkerUtils;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 @Slf4j
 @Component

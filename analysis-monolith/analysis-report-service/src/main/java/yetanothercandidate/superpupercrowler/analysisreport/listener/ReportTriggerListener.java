@@ -2,7 +2,6 @@ package yetanothercandidate.superpupercrowler.analysisreport.listener;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.stream.annotation.StreamListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Component;
@@ -19,7 +18,6 @@ public class ReportTriggerListener {
     @Autowired
     private AnalysisWorkerService analysisWorkerService;
 
-    @StreamListener(AnalysisReportService.reportTriggerQueue)
     public void handle(@Payload AnalysisReportGenerationTriggerDTO dto) {
         log.info("Received message: {}", dto);
 

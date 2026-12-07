@@ -1,0 +1,15 @@
+spring:
+  cloud:
+    function:
+      definition: reportTriggerQueue;basicAnalysisReportQueue;loginFormAnalysisReportQueue
+    stream:
+      bindings:
+        reportTriggerQueue-in-0:
+          destination: reportTriggerQueue
+          group: analysis-report
+        basicAnalysisReportQueue-in-0:
+          destination: basicAnalysisReportQueue
+          group: analysis-report
+        loginFormAnalysisReportQueue-in-0:
+          destination: loginFormAnalysisReportQueue
+          group: analysis-report

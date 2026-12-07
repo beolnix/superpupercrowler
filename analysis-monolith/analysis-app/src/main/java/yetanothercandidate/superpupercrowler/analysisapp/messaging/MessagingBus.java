@@ -3,6 +3,7 @@ package yetanothercandidate.superpupercrowler.analysisapp.messaging;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
 import yetanothercandidate.superpupercrowler.analysisreport.listener.BasicAnalysisReportListener;
@@ -27,19 +28,24 @@ public class MessagingBus {
 
     // report service
     @Autowired
+    @Lazy
     private BasicAnalysisReportListener basicAnalysisReportListener;
 
     @Autowired
+    @Lazy
     private ReportTriggerListener reportTriggerListener;
 
     @Autowired
+    @Lazy
     private LoginFormAnalysisReportListener loginFormAnalysisReportListener;
 
     // worker service
     @Autowired
+    @Lazy
     private LoginFormAnalysisListener loginFormAnalysisListener;
 
     @Autowired
+    @Lazy
     private AnalysisWorkerListener analysisWorkerListener;
 
     @Bean

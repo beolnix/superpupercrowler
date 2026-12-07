@@ -1,11 +1,12 @@
 package yetanothercandidate.superpupercrowler.analysisreport.domain.dao;
 
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import yetanothercandidate.superpupercrowler.analysisreport.domain.model.BasicAnalysisReport;
 
 import java.util.Optional;
 
-public interface BasicAnalysisReportDAO extends PagingAndSortingRepository<BasicAnalysisReport, String> {
+public interface BasicAnalysisReportDAO extends CrudRepository<BasicAnalysisReport, String>, PagingAndSortingRepository<BasicAnalysisReport, String> {
 
     Optional<BasicAnalysisReport> findByAnalysisLeadUUID(String analysisLeadUUID);
 }

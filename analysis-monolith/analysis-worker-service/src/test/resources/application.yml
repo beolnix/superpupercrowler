@@ -1,6 +1,6 @@
 ---
 spring:
-  profiles: integration
+  config.activate.on-profile: integration
 
 analysis-worker.mongo:
   host: localhost

@@ -2,7 +2,6 @@ package yetanothercandidate.superpupercrowler.analysisreport.listener;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.stream.annotation.StreamListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.AnalysisReportService;
@@ -20,7 +19,6 @@ public class LoginFormAnalysisReportListener {
         this.service = service;
     }
 
-    @StreamListener(AnalysisReportService.loginFormAnalysisReportQueue)
     public void handle(@Payload LoginFormAnalysisReportDTO reportDTO) {
         long start = System.currentTimeMillis();
         log.info("Received message: {}", reportDTO);
