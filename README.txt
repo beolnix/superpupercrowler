@@ -3,6 +3,9 @@ In the given timeframe I was not able to finish Optional part, but prepared a de
 
 Main description of a project is on the about page of the web interface. Please read details below to get an idea of how get there
 
+build: "-Dde.flapdoodle.os.override=Linux|X86_64|Ubuntu|Ubuntu_24_04"
+run: java -jar target/analysis-app-0.1.0-SNAPSHOT.jar -Dde.flapdoodle.os.override="Linux|X86_64|Ubuntu_24_04"
+
 Components:
 1. analysis-monolith
    Java application. Pre-requirements:
