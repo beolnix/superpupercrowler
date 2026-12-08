@@ -1,0 +1,93 @@
+<p>Please find the full size diagram using the <a href="/assets/images/analysis-component-diagram.png">following link</a></p>
+<img src="/assets/images/analysis-component-diagram.png" width="600" height="398" class="img-fluid d-block mx-auto my-4" alt="Component diagram">
+<ul class="nav nav-tabs" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#about-general" type="button" role="tab">General</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#about-packaging" type="button" role="tab">Packaging</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#about-lead" type="button" role="tab">Analysis lead service</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#about-report" type="button" role="tab">Analysis report service</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#about-worker" type="button" role="tab">Analysis worker service</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#about-gatekeeper" type="button" role="tab">Gatekeeper</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#about-broker" type="button" role="tab">Message broker</button></li>
+</ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active pt-4" id="about-general" role="tabpanel">
+    There are three main services in the solution:
+    <ul>
+      <li>analysis-lead - persists requests for analysis and triggers analysis by sending a message.</li>
+      <li>analysis-report - dispatches the analysis generation message to different report types.
+        For every report type it sends an independent message to trigger report generation. Persists generated reports.</li>
+      <li>analysis-worker - listens for messages to generate reports of different kinds.</li>
+    </ul>
+    Every service is ready for horizontal scaling independently from other members.
+    The storage - MongoDB - is also chosen with horizontal scaling in mind.
+  </div>
+  <div class="tab-pane fade pt-4" id="about-packaging" role="tabpanel">
+    The solution comes with two packaging options:
+    <ul>
+      <li>everything is inside of a single jar:
+        <ul>
+          <li>embedded MongoDB</li>
+          <li>all three services: analysis-lead, analysis-report, analysis-worker</li>
+          <li>in-memory messaging binder (no broker, messages are delivered synchronously)</li>
+          <li>static content of the site</li>
+        </ul>
+        No gatekeeper and no async messaging, it is a monolithic application for demonstration purposes.</li>
+      <li>independent deployment units (docker images):
+        <ul>
+          <li>RabbitMQ message broker</li>
+          <li>gatekeeper</li>
+          <li>MongoDB</li>
+          <li>analysis-web to serve static content</li>
+          <li>analysis-lead, analysis-report and analysis-worker services</li>
+        </ul>
+        This demonstrates that the solution is ready for horizontal scaling.</li>
+    </ul>
+  </div>
+  <div class="tab-pane fade pt-4" id="about-lead" role="tabpanel">
+    <h5>Tech stack</h5>
+    REST web service based on Spring Boot with:
+    <ul><li>Spring Data - integration with MongoDB</li>{{scsHtml}}<li>Swagger (springdoc) - interface documentation</li></ul>
+    <h5>Purpose</h5>
+    Service processes analysis lead creation requests.<br>
+    It is designed as an independent deployment unit because:
+    <ul>
+      <li>lead creation is a mission critical workflow in any solution so it must be isolated in order to reduce possible negative impact from other services.</li>
+      <li>for the same reason it will most likely have a different scaling strategy from other services.</li>
+    </ul>
+    <h5>Interface documentation</h5>
+    <a href="/swagger-ui.html?urls.primaryName=analysisLeadApi" target="_blank" rel="noopener">Link to interactive interface documentation (swagger)</a>
+  </div>
+  <div class="tab-pane fade pt-4" id="about-report" role="tabpanel">
+    <h5>Tech stack</h5>
+    REST web service based on Spring Boot with:
+    <ul><li>Spring Data - integration with MongoDB</li>{{scsHtml}}<li>Swagger (springdoc) - interface documentation</li></ul>
+    <h5>Purpose</h5>
+    Service dispatches a single report generation message to several different messages - one per report type.<br>
+    Service listens for generated reports and persists them into the database.
+    <h5>Interface documentation</h5>
+    <a href="/swagger-ui.html?urls.primaryName=analysisReportApi" target="_blank" rel="noopener">Link to interactive interface documentation (swagger)</a>
+  </div>
+  <div class="tab-pane fade pt-4" id="about-worker" role="tabpanel">
+    <h5>Tech stack</h5>
+    Service based on Spring Boot with:
+    <ul>{{scsHtml}}</ul>
+    <h5>Purpose</h5>
+    Service generates analysis reports of different kinds and sends them back to the analysis report service as messages.
+  </div>
+  <div class="tab-pane fade pt-4" id="about-gatekeeper" role="tabpanel">
+    <h5>Tech stack</h5>
+    Spring Boot application with:
+    <ul><li>Spring Cloud Gateway</li><li>aggregated Swagger UI of the lead and report services</li></ul>
+    <h5>Purpose</h5>
+    In a distributed system it is the entry point for all clients.<br>
+    Authentication and routing rules can be defined on this level.
+  </div>
+  <div class="tab-pane fade pt-4" id="about-broker" role="tabpanel">
+    <h5>Tech stack</h5>
+    RabbitMQ (AMQP).
+    <h5>Purpose</h5>
+    In a distributed system it is the backbone of flexibility in terms of scaling.<br>
+    Spring Cloud Stream abstracts the broker, so the RabbitMQ binder can be replaced with Kafka or another implementation,
+    as the monolithic application demonstrates with the in-memory binder.
+  </div>
+</div>

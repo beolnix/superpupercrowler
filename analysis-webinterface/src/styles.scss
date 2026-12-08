@@ -1,0 +1,8 @@
+$navbar-dark-color: #5aadbb;
+$navbar-dark-hover-color: #8fd0db;
+
+@use "bootstrap/scss/bootstrap";
+
+.container-app {
+  min-width: 500px;
+}

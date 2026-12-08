@@ -43,7 +43,7 @@ REST ──> analysis-lead ──reportTriggerQueue──> analysis-report ─�
 | Directory | Description |
 |---|---|
 | `analysis-monolith` | Maven multi-module project with all services (see below) |
-| `analysis-webinterface` | Client-side application sources (npm, bower, gulp). Built output is already copied to `analysis-monolith/analysis-web-static` |
+| `analysis-webinterface` | Client-side application sources (TypeScript, Vite, Bootstrap 5). Built output is copied to `analysis-monolith/analysis-web-static` |
 | `gatekeeper` | Spring Cloud Gateway application used by the distributed system |
 | `distributed-system` | Dockerfiles and `docker-compose.yml` for the distributed setup |
 
@@ -145,13 +145,25 @@ The services read the configuration from the jar (`application.yml` with the Spr
 
 ## Web interface development
 
+The web interface is a small TypeScript application built with [Vite](https://vite.dev) (Node.js 22+; developed on Node 24). It has no UI framework: Bootstrap 5 for styling and a tiny hash router.
+
 ```bash
 cd analysis-webinterface
-npm install && bower install
-gulp serve
+npm install
+npm run dev        # dev server on http://localhost:3000, proxies /api to http://localhost:8080
+npm test           # unit tests (Vitest)
+npm run build      # type-check and build into analysis-webinterface/dist
 ```
 
-Gulp starts a web server on port 3000 and proxies backend requests to <http://localhost:8080/>, so start the monolith first.
+The dev server proxies backend requests to <http://localhost:8080/>, so start the monolith first.
+
+To publish a new build so that Java serves it, replace the static content and rebuild the Java modules:
+
+```bash
+rm -rf analysis-monolith/analysis-web-static/src/main/resources/public/*
+cp -R analysis-webinterface/dist/* analysis-monolith/analysis-web-static/src/main/resources/public/
+cd analysis-monolith && mvn clean install -DskipTests
+```
 
 ## Scaling
 
