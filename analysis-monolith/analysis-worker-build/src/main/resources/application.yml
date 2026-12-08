@@ -1,12 +1,12 @@
 spring:
   cloud:
     function:
-      definition: basicAnalysisQueue;loginFormAnalysisQueue
+      definition: basicAnalysisConsumer;loginFormAnalysisConsumer
     stream:
       bindings:
-        basicAnalysisQueue-in-0:
+        basicAnalysisConsumer-in-0:
           destination: basicAnalysisQueue
           group: analysis-worker
-        loginFormAnalysisQueue-in-0:
+        loginFormAnalysisConsumer-in-0:
           destination: loginFormAnalysisQueue
           group: analysis-worker

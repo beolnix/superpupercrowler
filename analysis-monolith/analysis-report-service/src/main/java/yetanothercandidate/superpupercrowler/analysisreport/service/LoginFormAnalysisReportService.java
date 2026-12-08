@@ -26,15 +26,15 @@ public class LoginFormAnalysisReportService {
                 reportDTO.getRequestId(), reportDTO.getAnalysisLeadUUID(), persistedReport);
     }
 
-    public yetanothercandidate.superpupercrowler.analysisreport.client.dto.LoginFormAnalysisReportDTO getByAnalysisLeadUUID(String analysisLeadUUID) {
+    public yetanothercandidate.superpupercrowler.analysisreport.rest.dto.LoginFormAnalysisReportDTO getByAnalysisLeadUUID(String analysisLeadUUID) {
         log.info("Searching login form analysis report by uuid: {}", analysisLeadUUID);
         return reportDAO.findByAnalysisLeadUUID(analysisLeadUUID)
             .map(this::toClientDTO)
             .orElseThrow(NotFound::new);
     }
 
-    private yetanothercandidate.superpupercrowler.analysisreport.client.dto.LoginFormAnalysisReportDTO toClientDTO(LoginFormAnalysisReport report) {
-        return yetanothercandidate.superpupercrowler.analysisreport.client.dto.LoginFormAnalysisReportDTO.builder()
+    private yetanothercandidate.superpupercrowler.analysisreport.rest.dto.LoginFormAnalysisReportDTO toClientDTO(LoginFormAnalysisReport report) {
+        return yetanothercandidate.superpupercrowler.analysisreport.rest.dto.LoginFormAnalysisReportDTO.builder()
                 .analysisLeadUUID(report.getAnalysisLeadUUID())
                 .isSuccessful(report.getIsSuccessful())
                 .url(report.getUrl())

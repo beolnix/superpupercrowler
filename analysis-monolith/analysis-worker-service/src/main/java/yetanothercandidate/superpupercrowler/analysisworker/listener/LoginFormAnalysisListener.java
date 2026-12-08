@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.LoginFormAnalysisReportDTO;
-import yetanothercandidate.superpupercrowler.analysisworker.messaging.AnalysisWorkerService;
 import yetanothercandidate.superpupercrowler.analysisworker.messaging.dto.LoginFormAnalysisRequestDTO;
 import yetanothercandidate.superpupercrowler.analysisworker.service.LoginFormAnalysisService;
 import yetanothercandidate.superpupercrowler.analysisworker.service.utils.AnalysisWorkerUtils;

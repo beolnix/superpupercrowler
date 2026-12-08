@@ -91,8 +91,8 @@ public class LoginFormAnalysisIntegrationTest {
 
         // when
         loginFormAnalysisReportListener.handle(msgDTO);
-        ResponseEntity<yetanothercandidate.superpupercrowler.analysisreport.client.dto.LoginFormAnalysisReportDTO> response =
-                restTemplate.getForEntity(loginFormUrl + uuid, yetanothercandidate.superpupercrowler.analysisreport.client.dto.LoginFormAnalysisReportDTO.class);
+        ResponseEntity<yetanothercandidate.superpupercrowler.analysisreport.rest.dto.LoginFormAnalysisReportDTO> response =
+                restTemplate.getForEntity(loginFormUrl + uuid, yetanothercandidate.superpupercrowler.analysisreport.rest.dto.LoginFormAnalysisReportDTO.class);
 
         // then
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -125,8 +125,8 @@ public class LoginFormAnalysisIntegrationTest {
 
         // when
         basicAnalysisReportListener.handle(msgDTO);
-        ResponseEntity<yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO> response =
-                restTemplate.getForEntity(basicUrl + uuid, yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO.class);
+        ResponseEntity<yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO> response =
+                restTemplate.getForEntity(basicUrl + uuid, yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO.class);
 
         // then
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -139,7 +139,7 @@ public class LoginFormAnalysisIntegrationTest {
         assertEquals(msgDTO.getTitle(), response.getBody().getTitle());
 
         Map<Integer, Long> msgHeadings = msgDTO.getHeadings().stream().collect(Collectors.toMap(HeadingDTO::getLevel, HeadingDTO::getAmount));
-        Map<Integer, Long> clientHeadings = response.getBody().getHeadingsInfo().stream().collect(Collectors.toMap(yetanothercandidate.superpupercrowler.analysisreport.client.dto.HeadingDTO::getLevel, yetanothercandidate.superpupercrowler.analysisreport.client.dto.HeadingDTO::getAmount));
+        Map<Integer, Long> clientHeadings = response.getBody().getHeadingsInfo().stream().collect(Collectors.toMap(yetanothercandidate.superpupercrowler.analysisreport.rest.dto.HeadingDTO::getLevel, yetanothercandidate.superpupercrowler.analysisreport.rest.dto.HeadingDTO::getAmount));
         assertEquals(msgHeadings, clientHeadings);
     }
 }

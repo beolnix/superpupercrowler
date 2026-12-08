@@ -55,11 +55,23 @@
             <groupId>yetanothercandidate.superpupercrowler</groupId>
             <artifactId>analysis-worker-service</artifactId>
             <version>${analysis-worker-service.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.cloud</groupId>
+                    <artifactId>spring-cloud-stream-binder-rabbit</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>yetanothercandidate.superpupercrowler</groupId>
             <artifactId>analysis-report-service</artifactId>
             <version>${analysis-report-service.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.cloud</groupId>
+                    <artifactId>spring-cloud-stream-binder-rabbit</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>yetanothercandidate.superpupercrowler</groupId>
@@ -72,6 +84,24 @@
             <version>${analysis-web-static.version}</version>
         </dependency>
 
+
+        <!--
+            no real broker in the monolith: the in-memory test binder delivers messages
+            synchronously on the sender's thread, same as in the integration tests
+         -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-stream</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-stream-test-binder</artifactId>
+        </dependency>
+        <!-- the test binder configuration relies on it at runtime -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-test</artifactId>
+        </dependency>
 
         <!-- spring boot disco -->
         <dependency>

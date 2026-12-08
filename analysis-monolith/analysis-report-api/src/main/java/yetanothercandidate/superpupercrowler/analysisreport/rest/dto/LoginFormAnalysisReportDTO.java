@@ -1,4 +1,4 @@
-package yetanothercandidate.superpupercrowler.analysisreport.client.dto;
+package yetanothercandidate.superpupercrowler.analysisreport.rest.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

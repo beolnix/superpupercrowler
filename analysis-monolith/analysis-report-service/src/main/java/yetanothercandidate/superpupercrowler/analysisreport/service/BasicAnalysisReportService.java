@@ -30,16 +30,16 @@ public class BasicAnalysisReportService {
                 reportDTO.getRequestId(), reportDTO.getAnalysisLeadUUID(), persistedReport);
     }
 
-    public yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO getByAnalysisLeadUUID(String analysisLeadUUID) {
+    public yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO getByAnalysisLeadUUID(String analysisLeadUUID) {
         log.info("Searching basic analysis report by uuid: {}", analysisLeadUUID);
         return reportDAO.findByAnalysisLeadUUID(analysisLeadUUID)
             .map(this::toClientDTO)
             .orElseThrow(NotFound::new);
     }
 
-    private yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO toClientDTO(BasicAnalysisReport report) {
-        yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO.BasicAnalysisReportDTOBuilder builder =
-                yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO.builder()
+    private yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO toClientDTO(BasicAnalysisReport report) {
+        yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO.BasicAnalysisReportDTOBuilder builder =
+                yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO.builder()
                 .analysisLeadUUID(report.getAnalysisLeadUUID())
                 .isSuccessful(report.getIsSuccessful())
                 .errorMessage(report.getErrorMessage())
@@ -56,8 +56,8 @@ public class BasicAnalysisReportService {
         return builder.build();
     }
 
-    private yetanothercandidate.superpupercrowler.analysisreport.client.dto.HeadingDTO toHeadingDTO(Heading heading) {
-        return yetanothercandidate.superpupercrowler.analysisreport.client.dto.HeadingDTO.builder()
+    private yetanothercandidate.superpupercrowler.analysisreport.rest.dto.HeadingDTO toHeadingDTO(Heading heading) {
+        return yetanothercandidate.superpupercrowler.analysisreport.rest.dto.HeadingDTO.builder()
                 .level(heading.getLevel())
                 .amount(heading.getAmount())
                 .build();

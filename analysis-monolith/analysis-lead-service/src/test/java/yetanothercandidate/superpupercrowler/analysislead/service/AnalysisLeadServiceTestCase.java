@@ -7,13 +7,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.mockito.stubbing.Answer;
-import org.springframework.messaging.Message;
-import org.springframework.messaging.MessageChannel;
+import org.springframework.cloud.stream.function.StreamBridge;
 import yetanothercandidate.superpupercrowler.analysislead.domain.dao.AnalysisLeadDAO;
 import yetanothercandidate.superpupercrowler.analysislead.domain.model.AnalysisLead;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationResponseDTO;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationResponseDTO;
 import yetanothercandidate.superpupercrowler.analysislead.errors.Critical;
-import yetanothercandidate.superpupercrowler.analysisreport.messaging.AnalysisReportService;
+import yetanothercandidate.superpupercrowler.analysisreport.Constants;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.AnalysisReportGenerationTriggerDTO;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,16 +29,13 @@ public class AnalysisLeadServiceTestCase {
     private AnalysisLeadDAO analysisLeadDAO;
 
     @Mock
-    private AnalysisReportService analysisReportService;
-
-    @Mock
-    private MessageChannel messageChannel;
+    private StreamBridge streamBridge;
 
     @Captor
     private ArgumentCaptor<AnalysisLead> analysisLeadCaptor = ArgumentCaptor.forClass(AnalysisLead.class);
 
     @Captor
-    private ArgumentCaptor<Message> analysisReportTriggerCaptor = ArgumentCaptor.forClass(Message.class);
+    private ArgumentCaptor<Object> analysisReportTriggerCaptor = ArgumentCaptor.forClass(Object.class);
 
     @InjectMocks
     private AnalysisLeadService service;
@@ -53,7 +49,7 @@ public class AnalysisLeadServiceTestCase {
     public void smokeTest() {
         // given
         Mockito.when(analysisLeadDAO.save(any(AnalysisLead.class))).thenAnswer(answerToReturnArgument);
-        Mockito.when(analysisReportService.reportTriggerQueue()).thenReturn(messageChannel);
+        Mockito.when(streamBridge.send(any(String.class), any())).thenReturn(true);
         final String validUrl = "http://google.com";
         final String validUuid = "154194fb-12b5-4351-8553-81bdf6232704";
 
@@ -74,11 +70,10 @@ public class AnalysisLeadServiceTestCase {
         assertEquals(validUuid, analysisLeadCaptor.getValue().getId());
 
         // interaction with queue verification
-        Mockito.verify(messageChannel, Mockito.only()).send(analysisReportTriggerCaptor.capture());
+        Mockito.verify(streamBridge, Mockito.only()).send(Mockito.eq(Constants.REPORT_TRIGGER_QUEUE), analysisReportTriggerCaptor.capture());
         assertNotNull(analysisReportTriggerCaptor.getValue());
-        assertNotNull(analysisReportTriggerCaptor.getValue().getPayload());
 
-        AnalysisReportGenerationTriggerDTO reportDTO = (AnalysisReportGenerationTriggerDTO) analysisReportTriggerCaptor.getValue().getPayload();
+        AnalysisReportGenerationTriggerDTO reportDTO = (AnalysisReportGenerationTriggerDTO) analysisReportTriggerCaptor.getValue();
         assertEquals(validUrl, reportDTO.getUrl());
         assertEquals(validUuid, reportDTO.getAnalysisLeadUUID());
     }

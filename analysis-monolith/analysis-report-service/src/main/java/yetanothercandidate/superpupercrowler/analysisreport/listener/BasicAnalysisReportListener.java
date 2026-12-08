@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
-import yetanothercandidate.superpupercrowler.analysisreport.messaging.AnalysisReportService;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.BasicAnalysisReportDTO;
 import yetanothercandidate.superpupercrowler.analysisreport.service.BasicAnalysisReportService;
 

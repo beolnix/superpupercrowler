@@ -6,7 +6,6 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.BasicAnalysisReportDTO;
 import yetanothercandidate.superpupercrowler.analysisworker.error.ProcessingAborted;
-import yetanothercandidate.superpupercrowler.analysisworker.messaging.AnalysisWorkerService;
 import yetanothercandidate.superpupercrowler.analysisworker.messaging.dto.BasicAnalysisRequestDTO;
 import yetanothercandidate.superpupercrowler.analysisworker.service.BasicAnalysisService;
 import yetanothercandidate.superpupercrowler.analysisworker.service.utils.AnalysisWorkerUtils;

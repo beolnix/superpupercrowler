@@ -1,7 +1,7 @@
 package yetanothercandidate.superpupercrowler.analysislead.validator;
 
 import org.junit.jupiter.api.Test;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationRequestDTO;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationRequestDTO;
 import yetanothercandidate.superpupercrowler.analysislead.errors.URLEmpty;
 import yetanothercandidate.superpupercrowler.analysislead.errors.URLWrongFormat;
 import yetanothercandidate.superpupercrowler.analysislead.errors.UUIDEmpty;

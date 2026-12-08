@@ -1,4 +1,4 @@
-package yetanothercandidate.superpupercrowler.analysislead.client;
+package yetanothercandidate.superpupercrowler.analysislead.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -9,8 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import yetanothercandidate.superpupercrowler.analysislead.Constants;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationRequestDTO;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationResponseDTO;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationRequestDTO;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationResponseDTO;
 
 @Tag(name = "Analysis lead", description = "Analysis lead REST interface")
 @FeignClient(Constants.FEIGN_CLIENT_NAME)

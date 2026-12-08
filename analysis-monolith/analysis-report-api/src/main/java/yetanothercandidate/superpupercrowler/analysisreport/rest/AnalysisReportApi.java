@@ -1,4 +1,4 @@
-package yetanothercandidate.superpupercrowler.analysisreport.client;
+package yetanothercandidate.superpupercrowler.analysisreport.rest;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import yetanothercandidate.superpupercrowler.analysisreport.Constants;
-import yetanothercandidate.superpupercrowler.analysisreport.client.dto.BasicAnalysisReportDTO;
-import yetanothercandidate.superpupercrowler.analysisreport.client.dto.LoginFormAnalysisReportDTO;
+import yetanothercandidate.superpupercrowler.analysisreport.rest.dto.BasicAnalysisReportDTO;
+import yetanothercandidate.superpupercrowler.analysisreport.rest.dto.LoginFormAnalysisReportDTO;
 
 @Tag(name = "Analysis report", description = "Analysis report REST interface")
 @FeignClient(Constants.FEIGN_CLIENT_NAME)

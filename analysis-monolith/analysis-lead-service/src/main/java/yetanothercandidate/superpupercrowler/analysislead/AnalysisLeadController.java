@@ -6,16 +6,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
-import yetanothercandidate.superpupercrowler.analysislead.client.AnalysisLeadApi;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationRequestDTO;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationResponseDTO;
-import yetanothercandidate.superpupercrowler.analysislead.errors.*;
+import yetanothercandidate.superpupercrowler.analysislead.rest.AnalysisLeadApi;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationRequestDTO;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationResponseDTO;
 import yetanothercandidate.superpupercrowler.analysislead.service.AnalysisLeadService;
 import yetanothercandidate.superpupercrowler.analysislead.validator.AnalysisLeadCreationRequestValidator;
 
-import jakarta.validation.constraints.NotNull;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.UUID;
 
 import static yetanothercandidate.superpupercrowler.analysislead.utils.Utils.logAndReThrow;

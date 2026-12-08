@@ -2,13 +2,13 @@ package yetanothercandidate.superpupercrowler.analysislead.service;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 import yetanothercandidate.superpupercrowler.analysislead.domain.dao.AnalysisLeadDAO;
 import yetanothercandidate.superpupercrowler.analysislead.domain.model.AnalysisLead;
-import yetanothercandidate.superpupercrowler.analysislead.dto.AnalysisLeadCreationResponseDTO;
+import yetanothercandidate.superpupercrowler.analysislead.rest.dto.AnalysisLeadCreationResponseDTO;
 import yetanothercandidate.superpupercrowler.analysislead.errors.Critical;
-import yetanothercandidate.superpupercrowler.analysisreport.messaging.AnalysisReportService;
+import yetanothercandidate.superpupercrowler.analysisreport.Constants;
 import yetanothercandidate.superpupercrowler.analysisreport.messaging.dto.AnalysisReportGenerationTriggerDTO;
 
 import java.time.LocalDateTime;
@@ -19,12 +19,12 @@ public class AnalysisLeadService {
 
     // dependencies
     private final AnalysisLeadDAO analysisLeadDAO;
-    private final AnalysisReportService analysisReportService;
+    private final StreamBridge streamBridge;
 
     @Autowired
-    public AnalysisLeadService(AnalysisLeadDAO analysisLeadDAO, AnalysisReportService analysisReportService) {
+    public AnalysisLeadService(AnalysisLeadDAO analysisLeadDAO, StreamBridge streamBridge) {
         this.analysisLeadDAO = analysisLeadDAO;
-        this.analysisReportService = analysisReportService;
+        this.streamBridge = streamBridge;
     }
 
     public AnalysisLeadCreationResponseDTO processAnalysisLeadCreationRequest(String requestId, String url, String uuid) {
@@ -49,15 +49,12 @@ public class AnalysisLeadService {
     }
 
     private void triggerAnalysisReportGeneration(AnalysisLead analysisLead, String requestId) {
-        analysisReportService.reportTriggerQueue().send(
-                MessageBuilder.withPayload(
-                        AnalysisReportGenerationTriggerDTO.builder()
-                                .analysisLeadUUID(analysisLead.getId())
-                                .url(analysisLead.getUrl())
-                                .requestId(requestId)
-                                .build()
-                ).build()
-
+        streamBridge.send(Constants.REPORT_TRIGGER_QUEUE,
+                AnalysisReportGenerationTriggerDTO.builder()
+                        .analysisLeadUUID(analysisLead.getId())
+                        .url(analysisLead.getUrl())
+                        .requestId(requestId)
+                        .build()
         );
     }
 

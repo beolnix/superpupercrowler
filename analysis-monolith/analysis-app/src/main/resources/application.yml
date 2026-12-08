@@ -1,4 +1,25 @@
+# switches off the per-service datasource configurations (see @ConditionalOnProperty usages)
 monolith: true
+
+# The monolith has no message broker: the in-memory test binder (see AnalysisApp)
+# delivers every message synchronously on the sender's thread.
+# Bindings below are the same ones the report and worker builds use with RabbitMQ.
+spring:
+  cloud:
+    function:
+      definition: reportTriggerConsumer;basicAnalysisReportConsumer;loginFormAnalysisReportConsumer;basicAnalysisConsumer;loginFormAnalysisConsumer
+    stream:
+      bindings:
+        reportTriggerConsumer-in-0:
+          destination: reportTriggerQueue
+        basicAnalysisReportConsumer-in-0:
+          destination: basicAnalysisReportQueue
+        loginFormAnalysisReportConsumer-in-0:
+          destination: loginFormAnalysisReportQueue
+        basicAnalysisConsumer-in-0:
+          destination: basicAnalysisQueue
+        loginFormAnalysisConsumer-in-0:
+          destination: loginFormAnalysisQueue
 
 analysis-app.mongo:
   host: localhost
