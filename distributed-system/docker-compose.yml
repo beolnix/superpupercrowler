@@ -1,37 +1,66 @@
-message-broker:
-  image: rabbitmq:3-management
-  hostname: message-broker
-  ports:
-    - 15672:15672
-mongo:
-  image: mongo:7
-  hostname: mongo
-analysis-lead:
-  image: docker.io/yetanothercandidate/analysis-lead:0.1.0
-  hostname: analysis-lead
-  links:
-    - mongo
-    - message-broker
-analysis-report:
-  image: docker.io/yetanothercandidate/analysis-report:0.1.0
-  hostname: analysis-report
-  links:
-    - mongo
-    - message-broker
-analysis-worker:
-  image: docker.io/yetanothercandidate/analysis-worker:0.1.0
-  hostname: analysis-worker        
-  links:
-    - message-broker
-analysis-web:
-  image: docker.io/yetanothercandidate/analysis-web:0.1.0
-  hostname: analysis-web      
-gatekeeper:
-  image: docker.io/yetanothercandidate/gatekeeper:0.1.0
-  hostname: gatekeeper
-  ports:        
-    - 8080:8080
-  links:
-    - analysis-web
-    - analysis-lead
-    - analysis-report    
+name: superpupercrowler
+
+services:
+  message-broker:
+    image: rabbitmq:4-management
+    hostname: message-broker
+    ports:
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  mongo:
+    image: mongo:8.0
+    hostname: mongo
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  analysis-lead:
+    image: docker.io/yetanothercandidate/analysis-lead:0.1.0
+    build: ./analysis-lead
+    hostname: analysis-lead
+    depends_on:
+      mongo:
+        condition: service_healthy
+      message-broker:
+        condition: service_healthy
+
+  analysis-report:
+    image: docker.io/yetanothercandidate/analysis-report:0.1.0
+    build: ./analysis-report
+    hostname: analysis-report
+    depends_on:
+      mongo:
+        condition: service_healthy
+      message-broker:
+        condition: service_healthy
+
+  analysis-worker:
+    image: docker.io/yetanothercandidate/analysis-worker:0.1.0
+    build: ./analysis-worker
+    hostname: analysis-worker
+    depends_on:
+      message-broker:
+        condition: service_healthy
+
+  analysis-web:
+    image: docker.io/yetanothercandidate/analysis-web:0.1.0
+    build: ./analysis-web
+    hostname: analysis-web
+
+  gatekeeper:
+    image: docker.io/yetanothercandidate/gatekeeper:0.1.0
+    build: ./gatekeeper
+    hostname: gatekeeper
+    ports:
+      - "8080:8080"
+    depends_on:
+      - analysis-web
+      - analysis-lead
+      - analysis-report

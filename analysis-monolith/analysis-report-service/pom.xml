@@ -135,8 +135,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- good old fried, how glad i'm to see you again -->
-
     </dependencies>
 
 </project>
