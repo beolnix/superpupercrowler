@@ -15,9 +15,6 @@ import yetanothercandidate.superpupercrowler.analysisreport.Constants;
 @ConditionalOnProperty(name = "monolith", matchIfMissing = true, havingValue = "false")
 public class AnalysisReportSwaggerConfiguration {
 
-    @Value("${analysis-report-service.hostname:localhost}")
-    private String hostname;
-
     @Value("${server.port:8080}")
     private String port;
 
@@ -32,6 +29,6 @@ public class AnalysisReportSwaggerConfiguration {
 
     @Bean
     public OpenAPI analysisReportApiInfo() {
-        return new OpenAPI().addServersItem(new Server().url("http://" + hostname + ":" + port));
+        return new OpenAPI().addServersItem(new Server().url("/"));
     }
 }

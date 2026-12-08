@@ -17,6 +17,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring.cloud.release_train>2025.0.0</spring.cloud.release_train>
         <swagger.version>2.2.38</swagger.version>
+        <springdoc.version>2.8.13</springdoc.version>
         <gag.version>1.0.1</gag.version>
 
         <java.source>21</java.source>
@@ -77,6 +78,13 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway-server-webmvc</artifactId>
+        </dependency>
+
+        <!-- aggregated swagger ui for all services -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
         </dependency>
 
         <!-- date time format serialisation mess -->

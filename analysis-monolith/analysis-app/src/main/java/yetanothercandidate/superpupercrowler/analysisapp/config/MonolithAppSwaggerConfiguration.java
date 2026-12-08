@@ -29,6 +29,14 @@ public class MonolithAppSwaggerConfiguration {
     }
 
     @Bean
+    public GroupedOpenApi analysisReportApi() {
+        return GroupedOpenApi.builder()
+                .group("analysisReportApi")
+                .pathsToMatch(Constants.URL_ROOT + "/**")
+                .build();
+    }
+
+    @Bean
     public OpenAPI analysisLeadApiInfo() {
         return new OpenAPI().addServersItem(new Server().url("http://" + hostname + ":" + port));
     }

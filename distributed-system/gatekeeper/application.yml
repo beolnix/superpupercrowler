@@ -18,10 +18,32 @@ spring:
               uri: http://analysis-report:8080
               predicates:
                 - Path=/api/v1/login-form-analysis-report/**
+            - id: analysis-lead-api-docs
+              uri: http://analysis-lead:8080
+              predicates:
+                - Path=/api-docs/analysis-lead
+              filters:
+                - SetPath=/v3/api-docs
+            - id: analysis-report-api-docs
+              uri: http://analysis-report:8080
+              predicates:
+                - Path=/api-docs/analysis-report
+              filters:
+                - SetPath=/v3/api-docs
             - id: analysis-web
               uri: http://analysis-web:8080
               predicates:
-                - Path=/**
+                # static content only, so that the swagger ui and /v3/api-docs are served by the gatekeeper itself
+                - Path=/,/index.html,/favicon.ico,/scripts/**,/styles/**,/fonts/**,/assets/**,/maps/**
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: analysisLeadApi
+        url: /api-docs/analysis-lead
+      - name: analysisReportApi
+        url: /api-docs/analysis-report
+    urls-primary-name: analysisLeadApi
 
 server:
   port: 8080

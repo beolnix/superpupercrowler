@@ -15,9 +15,6 @@ import yetanothercandidate.superpupercrowler.analysislead.Constants;
 @ConditionalOnProperty(name = "monolith", matchIfMissing = true, havingValue = "false")
 public class AnalysisLeadSwaggerConfiguration {
 
-    @Value("${analysis-lead-service.hostname:localhost}")
-    private String hostname;
-
     @Value("${server.port:8080}")
     private String port;
 
@@ -32,6 +29,6 @@ public class AnalysisLeadSwaggerConfiguration {
 
     @Bean
     public OpenAPI analysisLeadApiInfo() {
-        return new OpenAPI().addServersItem(new Server().url("http://" + hostname + ":" + port));
+        return new OpenAPI().addServersItem(new Server().url("/"));
     }
 }
